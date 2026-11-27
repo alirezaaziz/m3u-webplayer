@@ -1,6 +1,6 @@
 # M3U WebPlayer
 
-**Free, private, in-browser player for M3U / M3U8 playlists and Xtream Codes IPTV.**
+**[iptvstream.pages.dev](https://iptvstream.pages.dev)** — free, private, in-browser player for M3U / M3U8 playlists and Xtream Codes IPTV.
 No sign-up, no install, no tracking. Your playlist is read and stored only in your own browser.
 
 ![M3U WebPlayer](public/icons/og.png)
@@ -105,7 +105,7 @@ npm run deploy          # = wrangler pages deploy (uses wrangler.toml)
 
 ### After the first deploy
 
-- If your URL is not `m3u-webplayer.pages.dev` (or you add a custom domain), update the two `og:` URLs at the top of `public/index.html` so link previews show the image. Everything else uses relative URLs.
+- Live at **https://iptvstream.pages.dev**. If you add a custom domain, update the `og:` / canonical URLs at the top of `public/index.html` so link previews show the image. Everything else uses relative URLs.
 - Optional: add a custom domain under **Custom domains**, and turn on **Web Analytics** (privacy-friendly, no cookies, no code changes) under **Metrics**.
 
 ---
