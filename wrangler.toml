@@ -1,0 +1,10 @@
+# Cloudflare Pages project config — used by `wrangler pages dev` / `wrangler pages deploy`
+# and by Git-connected builds. Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+name = "m3u-webplayer"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-09-01"
+
+[vars]
+# Relay video streams through /api/proxy so http:// channels play on the https site.
+# OFF by default — read "Stream proxy" in README.md before turning it on.
+ALLOW_STREAM_PROXY = "false"

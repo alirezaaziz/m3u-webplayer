@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "M3U WebPlayer",
+  "short_name": "M3U Player",
+  "description": "Free, private in-browser player for M3U / M3U8 playlists and Xtream Codes IPTV.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#08080f",
+  "theme_color": "#08080f",
+  "categories": ["entertainment", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "file_handlers": [
+    { "action": "/", "accept": { "audio/x-mpegurl": [".m3u", ".m3u8"] } }
+  ]
+}

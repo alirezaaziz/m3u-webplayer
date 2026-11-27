@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="booting">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>M3U WebPlayer — Free online IPTV &amp; M3U playlist player</title>
+<meta name="description" content="Play M3U / M3U8 playlists and Xtream Codes IPTV right in your browser. Free, private, no sign-up — your playlist never leaves your device."/>
+<meta name="color-scheme" content="dark"/>
+<meta name="theme-color" content="#08080f"/>
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="M3U WebPlayer — IPTV playlists, right in the browser"/>
+<meta property="og:description" content="Free, private, installable M3U / Xtream Codes player. HLS &amp; MPEG-TS, favorites, history, picture-in-picture."/>
+<!-- Social previews need absolute URLs: change the domain if yours differs. -->
+<meta property="og:url" content="https://m3u-webplayer.pages.dev/"/>
+<meta property="og:image" content="https://m3u-webplayer.pages.dev/icons/og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32"/>
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="M3U Player"/>
+
+<link rel="stylesheet" href="/style.css"/>
+<link rel="preload" href="/vendor/hls-1.7.4.min.js" as="script"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"M3U WebPlayer","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0"},"description":"Free in-browser player for M3U / M3U8 playlists and Xtream Codes IPTV."}
+</script>
+</head>
+<body>
+<noscript><style>.booting #welcome{visibility:visible!important}</style><p class="noscript">M3U WebPlayer needs JavaScript to run.</p></noscript>
+
+<!-- ══ ICON SPRITE ══════════════════════════════════════════ -->
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="4" width="4" height="16" rx="1.2"/><rect fill="currentColor" x="14" y="4" width="4" height="16" rx="1.2"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6zM19 5.8v12.4a.8.8 0 0 1-1.24.67L9.5 12.67a.8.8 0 0 1 0-1.34l8.26-6.2A.8.8 0 0 1 19 5.8z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h2v14h-2zM5 5.8v12.4a.8.8 0 0 0 1.24.67l8.26-6.2a.8.8 0 0 0 0-1.34L6.24 5.13A.8.8 0 0 0 5 5.8z"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></g></symbol>
+    <symbol id="i-vol-low" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></g></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="m23 9-6 6M17 9l6 6"/></g></symbol>
+    <symbol id="i-fs" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-fs-exit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><rect x="13" y="13" width="9" height="7" rx="1.5" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M10 10.2a2.5 2.5 0 1 0 0 3.6M17 10.2a2.5 2.5 0 1 0 0 3.6"/></g></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></g></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2.5 2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></symbol>
+    <symbol id="i-star-fill" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2.5 2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20V8M5 13l7-7 7 7M5 3h14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.94 17.94A10 10 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9 9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></g></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></g></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="m17 2-5 5-5-5"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ══ WELCOME / LANDING ════════════════════════════════════ -->
+<div id="welcome">
+  <header class="lp-nav">
+    <div class="brand"><span class="brand-mark"><svg><use href="#i-play"/></svg></span><span class="brand-name">M3U WebPlayer</span></div>
+    <div class="lp-nav-r">
+      <button class="btn" id="btn-back" hidden><svg><use href="#i-chev-l"/></svg>Back to channels</button>
+      <a class="lp-gh" href="https://github.com/alirezaaziz/m3u-webplayer" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg><span>GitHub</span></a>
+    </div>
+  </header>
+
+  <main class="lp-main">
+    <section class="lp-copy">
+      <div class="lp-eyebrow"><svg><use href="#i-sparkle"/></svg>Free · Open source · No sign-up</div>
+      <h1 class="lp-h1">Your IPTV playlists,<br/><span class="grad">right in the browser.</span></h1>
+      <p class="lp-lead">Open an M3U / M3U8 file, paste a playlist link or sign in with Xtream Codes. Nothing to install — and your playlist never leaves your device.</p>
+      <ul class="lp-feats">
+        <li><span class="lp-fi"><svg><use href="#i-bolt"/></svg></span><div><b>HLS &amp; MPEG-TS</b><span>Adaptive quality, subtitles, live &amp; VOD</span></div></li>
+        <li><span class="lp-fi"><svg><use href="#i-shield"/></svg></span><div><b>Private by design</b><span>Stored locally in your browser only</span></div></li>
+        <li><span class="lp-fi"><svg><use href="#i-heart"/></svg></span><div><b>Favorites &amp; history</b><span>Search, sort, hide and reorder channels</span></div></li>
+        <li><span class="lp-fi"><svg><use href="#i-install"/></svg></span><div><b>Installable app</b><span>Works on desktop, Android &amp; iOS</span></div></li>
+      </ul>
+    </section>
+
+    <section class="wbox" aria-label="Load a playlist">
+      <div class="wtitle">Load a playlist</div>
+      <div class="tabs" role="tablist">
+        <button class="tbtn on" role="tab" aria-selected="true" data-tab="upload"><svg><use href="#i-file"/></svg>File</button>
+        <button class="tbtn" role="tab" aria-selected="false" data-tab="url"><svg><use href="#i-link"/></svg>URL</button>
+        <button class="tbtn" role="tab" aria-selected="false" data-tab="xtream"><svg><use href="#i-server"/></svg>Xtream</button>
+      </div>
+
+      <div class="tpanel on" id="tab-upload" role="tabpanel">
+        <label class="dropzone" id="dz" tabindex="0">
+          <input type="file" id="filein" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain" hidden/>
+          <span class="dz-icon"><svg><use href="#i-upload"/></svg></span>
+          <span class="dz-text">Drop your playlist here or <strong>browse</strong></span>
+          <span class="dz-hint">.m3u or .m3u8 — read locally, never uploaded</span>
+        </label>
+      </div>
+
+      <div class="tpanel" id="tab-url" role="tabpanel">
+        <form class="form" id="url-form" novalidate>
+          <div class="field"><label for="urlin">Playlist URL</label><input type="url" id="urlin" placeholder="https://example.com/playlist.m3u" autocomplete="url" spellcheck="false" inputmode="url"/></div>
+          <button class="btnprimary" type="submit">Load playlist</button>
+        </form>
+      </div>
+
+      <div class="tpanel" id="tab-xtream" role="tabpanel">
+        <form class="form" id="xt-form" novalidate>
+          <div class="field"><label for="xt-server">Server URL</label><input type="url" id="xt-server" placeholder="http://server.com:8080" autocomplete="off" spellcheck="false" inputmode="url"/></div>
+          <div class="field-row">
+            <div class="field"><label for="xt-user">Username</label><input type="text" id="xt-user" autocomplete="username" autocapitalize="none" spellcheck="false"/></div>
+            <div class="field"><label for="xt-pass">Password</label><input type="password" id="xt-pass" autocomplete="current-password"/></div>
+          </div>
+          <div class="field"><label for="xt-output">Stream format</label>
+            <select id="xt-output">
+              <option value="m3u8">HLS (m3u8) — recommended</option>
+              <option value="ts">MPEG-TS (ts)</option>
+            </select>
+          </div>
+          <div class="xt-togglerow"><span id="lbl-vod">Include movies (VOD)</span><button type="button" class="toggle" role="switch" aria-checked="false" aria-labelledby="lbl-vod" id="xt-tog-vod"></button></div>
+          <div class="xt-togglerow"><span id="lbl-series">Include series</span><button type="button" class="toggle" role="switch" aria-checked="false" aria-labelledby="lbl-series" id="xt-tog-series"></button></div>
+          <button class="btnprimary" type="submit">Connect</button>
+          <p class="form-note"><svg><use href="#i-lock"/></svg>Credentials are stored only in this browser.</p>
+        </form>
+      </div>
+
+      <div class="errmsg" id="w-err" role="alert"></div>
+
+      <div class="demo-row">
+        <span>No playlist?</span>
+        <button class="linkbtn" id="btn-demo">Try free public news channels</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-foot">
+    <p><b>Disclaimer:</b> M3U WebPlayer is only a player. It does not host, provide or link to any channels or content — you bring your own playlist and are responsible for having the right to watch it.</p>
+    <p class="lp-foot-links"><a href="https://github.com/alirezaaziz/m3u-webplayer" target="_blank" rel="noopener">Source code</a><span>·</span><a href="https://github.com/alirezaaziz/m3u-webplayer/issues" target="_blank" rel="noopener">Report an issue</a><span>·</span><span>MIT License</span></p>
+  </footer>
+</div>
+
+<!-- ══ LOADING ══════════════════════════════════════════════ -->
+<div id="loading" role="status" aria-live="polite"><div class="load-ring"></div><div class="load-txt" id="load-txt">Loading…</div><div class="load-prog" id="load-prog"></div><button class="linkbtn" id="btn-load-cancel">Cancel</button></div>
+
+<!-- ══ TOAST ════════════════════════════════════════════════ -->
+<div id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button class="toast-act" id="toast-act" hidden></button></div>
+
+<!-- ══ CONTEXT MENU ═════════════════════════════════════════ -->
+<div id="ctx" role="menu">
+  <button class="ctxi" role="menuitem" data-act="play"><svg><use href="#i-play"/></svg>Play</button>
+  <button class="ctxi" role="menuitem" data-act="fav"><svg><use href="#i-star"/></svg><span id="ctx-fav-lbl">Add to favorites</span></button>
+  <button class="ctxi" role="menuitem" data-act="top"><svg><use href="#i-top"/></svg>Move to top</button>
+  <button class="ctxi" role="menuitem" data-act="history" id="ctx-history"><svg><use href="#i-clock"/></svg>Remove from history</button>
+  <button class="ctxi" role="menuitem" data-act="copy"><svg><use href="#i-copy"/></svg>Copy stream URL</button>
+  <div class="ctx-sep"></div>
+  <button class="ctxi" role="menuitem" data-act="hide"><svg><use href="#i-eye-off"/></svg>Hide channel</button>
+  <button class="ctxi ctxi-danger" role="menuitem" data-act="delete"><svg><use href="#i-trash"/></svg>Remove from list</button>
+</div>
+
+<!-- ══ SETTINGS ═════════════════════════════════════════════ -->
+<div id="spback"></div>
+<aside id="sp" aria-label="Settings" aria-hidden="true">
+  <div class="sp-head"><h2 class="sp-title">Settings</h2><button class="iconbtn" id="sp-close" aria-label="Close settings"><svg><use href="#i-x"/></svg></button></div>
+  <div class="sp-body">
+    <section class="sp-sec">
+      <h3 class="sp-sec-title">Playlist</h3>
+      <div class="plinfo">
+        <div class="plinfo-name" id="sp-plname">—</div>
+        <div class="plinfo-meta" id="sp-plmeta">No playlist loaded</div>
+        <div class="plbtns">
+          <button class="btn" id="sp-btn-reload"><svg><use href="#i-refresh"/></svg>Refresh</button>
+          <button class="btn" id="sp-btn-new"><svg><use href="#i-upload"/></svg>Load new</button>
+          <button class="btn danger" id="sp-btn-clear"><svg><use href="#i-trash"/></svg>Forget</button>
+        </div>
+      </div>
+      <button class="btn btn-block" id="sp-btn-export"><svg><use href="#i-download"/></svg>Export current view as M3U</button>
+    </section>
+
+    <section class="sp-sec">
+      <h3 class="sp-sec-title">Playback</h3>
+      <div class="sp-row"><div><div class="sp-label" id="l-autoplay">Resume on startup</div><div class="sp-sub">Play the last channel when the app opens</div></div><button class="toggle" role="switch" aria-labelledby="l-autoplay" data-key="autoPlay"></button></div>
+      <div class="sp-row"><div><div class="sp-label" id="l-vol">Remember volume</div><div class="sp-sub">Restore volume level on reload</div></div><button class="toggle" role="switch" aria-labelledby="l-vol" data-key="rememberVol"></button></div>
+      <div class="sp-row"><div><div class="sp-label" id="l-retry">Auto-retry on failure</div><div class="sp-sub">Retry broken streams up to 3 times</div></div><button class="toggle" role="switch" aria-labelledby="l-retry" data-key="autoRetry"></button></div>
+      <div class="sp-row" id="retry-delay-row"><label class="sp-label" for="retry-delay-sel">Retry after</label><select class="sp-select" id="retry-delay-sel"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div>
+    </section>
+
+    <section class="sp-sec">
+      <h3 class="sp-sec-title">Sleep timer</h3>
+      <div class="seg" id="sleep-grid">
+        <button class="seg-btn" data-m="15">15 min</button>
+        <button class="seg-btn" data-m="30">30 min</button>
+        <button class="seg-btn" data-m="60">1 hour</button>
+        <button class="seg-btn" data-m="0">Off</button>
+      </div>
+    </section>
+
+    <section class="sp-sec">
+      <h3 class="sp-sec-title">Display</h3>
+      <div class="sp-row"><div><div class="sp-label" id="l-info">Stream info overlay</div><div class="sp-sub">Resolution, bitrate &amp; FPS</div></div><button class="toggle" role="switch" aria-labelledby="l-info" data-key="showInfo"></button></div>
+      <div class="sp-label sp-gap">Accent color</div>
+      <div class="colorpicker" id="colorpicker" role="radiogroup" aria-label="Accent color"></div>
+    </section>
+
+    <section class="sp-sec">
+      <h3 class="sp-sec-title">Video filters</h3>
+      <div class="filter-row"><label class="flab" for="f-bright">Brightness</label><input type="range" class="filter-sl" id="f-bright" min="50" max="150" value="100"/><output class="filter-val" id="f-bright-v">100%</output></div>
+      <div class="filter-row"><label class="flab" for="f-contrast">Contrast</label><input type="range" class="filter-sl" id="f-contrast" min="50" max="150" value="100"/><output class="filter-val" id="f-contrast-v">100%</output></div>
+      <div class="filter-row"><label class="flab" for="f-sat">Saturation</label><input type="range" class="filter-sl" id="f-sat" min="0" max="200" value="100"/><output class="filter-val" id="f-sat-v">100%</output></div>
+      <button class="btn btn-block" id="btn-filter-reset"><svg><use href="#i-refresh"/></svg>Reset filters</button>
+    </section>
+
+    <section class="sp-sec">
+      <h3 class="sp-sec-title">Hidden channels</h3>
+      <div class="sp-row"><div><div class="sp-label" id="hidden-count">No hidden channels</div><div class="sp-sub">Right-click (or long-press) a channel to hide it</div></div><button class="btn" id="btn-unhide-all">Unhide all</button></div>
+    </section>
+
+    <section class="sp-sec kb-sec">
+      <h3 class="sp-sec-title">Keyboard shortcuts</h3>
+      <dl class="kblist">
+        <div><dt>Play / pause</dt><dd><kbd>Space</kbd><kbd>K</kbd></dd></div>
+        <div><dt>Previous / next channel</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+        <div><dt>Volume</dt><dd><kbd>←</kbd><kbd>→</kbd></dd></div>
+        <div><dt>Seek ±10 s</dt><dd><kbd>J</kbd><kbd>L</kbd></dd></div>
+        <div><dt>Mute</dt><dd><kbd>M</kbd></dd></div>
+        <div><dt>Fullscreen</dt><dd><kbd>F</kbd></dd></div>
+        <div><dt>Favorite</dt><dd><kbd>S</kbd></dd></div>
+        <div><dt>Subtitles</dt><dd><kbd>C</kbd></dd></div>
+        <div><dt>Search</dt><dd><kbd>/</kbd></dd></div>
+      </dl>
+    </section>
+
+    <section class="sp-sec sp-about">
+      <div class="brand"><span class="brand-mark sm"><svg><use href="#i-play"/></svg></span><span class="brand-name">M3U WebPlayer</span><span class="ver" id="app-ver"></span></div>
+      <p>Everything is stored locally in your browser. This app does not provide any content.</p>
+      <p><a href="https://github.com/alirezaaziz/m3u-webplayer" target="_blank" rel="noopener">Source on GitHub</a> · MIT License</p>
+    </section>
+  </div>
+</aside>
+
+<!-- ══ APP ══════════════════════════════════════════════════ -->
+<div id="app">
+  <header id="topbar">
+    <div class="brand" id="tlogo"><span class="brand-mark sm"><svg><use href="#i-play"/></svg></span><span class="brand-name">M3U WebPlayer</span></div>
+    <div class="swrap" id="swrap">
+      <svg><use href="#i-search"/></svg>
+      <input id="sinput" type="search" placeholder="Search channels…" aria-label="Search channels" autocomplete="off" spellcheck="false"/>
+      <kbd class="skbd">/</kbd>
+    </div>
+    <div class="tright">
+      <button class="iconbtn srchbtn" id="srchbtn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <button class="pill pill-warn" id="sleep-display" title="Sleep timer — click to cancel" hidden><span class="pdot"></span><span id="sleep-txt">0:00</span></button>
+      <div class="pill" id="stat"><b id="stat-n">0</b> channels</div>
+      <button class="iconbtn" id="btn-share" title="Copy share link" aria-label="Copy share link" hidden><svg><use href="#i-share"/></svg></button>
+      <button class="iconbtn" id="btn-install" title="Install app" aria-label="Install app" hidden><svg><use href="#i-install"/></svg></button>
+      <button class="iconbtn" id="btn-new" title="Load another playlist" aria-label="Load another playlist"><svg><use href="#i-upload"/></svg></button>
+      <button class="iconbtn" id="btn-settings" title="Settings" aria-label="Settings"><svg><use href="#i-settings"/></svg></button>
+    </div>
+  </header>
+
+  <nav id="sidebar" aria-label="Channels">
+    <div class="sbtop">
+      <div class="sbcontrols">
+        <div class="sort-wrap">
+          <button class="chip" id="sortbtn" aria-haspopup="menu" aria-expanded="false"><svg><use href="#i-sort"/></svg><span id="sort-label">Custom order</span></button>
+          <div class="menu" id="sortdd" role="menu">
+            <button class="menu-i on" role="menuitemradio" data-sort="custom">Custom order</button>
+            <button class="menu-i" role="menuitemradio" data-sort="az">Name A → Z</button>
+            <button class="menu-i" role="menuitemradio" data-sort="za">Name Z → A</button>
+            <button class="menu-i" role="menuitemradio" data-sort="group">By group</button>
+            <button class="menu-i" role="menuitemradio" data-sort="fav">Favorites first</button>
+          </div>
+        </div>
+        <span class="sbcount" id="sbcount">0</span>
+        <div class="vtoggle" role="group" aria-label="View">
+          <button class="vbtn on" id="vbtn-list" aria-label="List view" aria-pressed="true"><svg><use href="#i-list"/></svg></button>
+          <button class="vbtn" id="vbtn-grid" aria-label="Grid view" aria-pressed="false"><svg><use href="#i-grid"/></svg></button>
+        </div>
+      </div>
+      <div class="cats" id="cats" role="tablist" aria-label="Categories"></div>
+    </div>
+    <div id="chlist" role="list"></div>
+  </nav>
+
+  <main id="main">
+    <div id="empty">
+      <div class="empty-icon"><svg><use href="#i-tv"/></svg></div>
+      <div class="empty-title">Pick a channel to start watching</div>
+      <div class="empty-sub" id="empty-sub">Choose from the list on the left</div>
+    </div>
+
+    <div id="player">
+      <div class="vwrap" id="vwrap">
+        <video id="vid" playsinline webkit-playsinline preload="none"></video>
+        <div class="vlay"></div>
+        <div class="vtop">
+          <div class="vt-logo logo-box" id="vt-logo"></div>
+          <div class="vt-text"><div class="vt-name" id="vt-name"></div><div class="vt-grp" id="vt-grp"></div></div>
+          <div class="live-pill" id="live-pill"><span class="live-dot"></span>LIVE</div>
+        </div>
+        <div class="stream-info" id="stream-info">
+          <div><span>RES</span><b id="si-res">—</b></div>
+          <div><span>BIT</span><b id="si-bit">—</b></div>
+          <div><span>FPS</span><b id="si-fps">—</b></div>
+        </div>
+        <div class="vcenter"><button class="bigplay" id="bigplay" aria-label="Play / pause"><svg id="bigplay-ico"><use href="#i-pause"/></svg></button></div>
+        <div class="vbuf" id="vbuf"><div class="ring"></div></div>
+        <div class="verr" id="verr" role="alert">
+          <div class="verr-icon" id="verr-icon"><svg><use href="#i-alert"/></svg></div>
+          <div class="verr-title" id="verr-title">Playback failed</div>
+          <div class="verr-msg" id="verr-msg">This channel is currently unavailable</div>
+          <div class="verr-countdown" id="verr-countdown" hidden></div>
+          <div class="verr-progress" id="verr-prog-wrap" hidden><div class="verr-prog-fill" id="verr-prog-fill"></div></div>
+          <div class="verr-actions">
+            <button class="btn btn-accent" id="btn-retry"><svg><use href="#i-refresh"/></svg>Retry</button>
+            <button class="btn" id="btn-copy-url"><svg><use href="#i-copy"/></svg>Copy URL</button>
+            <button class="linkbtn" id="btn-cancel-retry" hidden>Cancel auto-retry</button>
+          </div>
+        </div>
+        <div class="vctrl">
+          <div class="prog" id="prog" role="slider" aria-label="Seek" tabindex="-1"><div class="prog-buf" id="pbuf"></div><div class="prog-fill" id="pfill"></div><div class="prog-thumb" id="pthumb"></div><div class="prog-tip" id="ptip"></div></div>
+          <div class="ctrlrow">
+            <button class="cbtn" id="ctrl-play" aria-label="Play / pause"><svg id="play-ico"><use href="#i-pause"/></svg></button>
+            <button class="cbtn" id="ctrl-prev" aria-label="Previous channel"><svg><use href="#i-prev"/></svg></button>
+            <button class="cbtn" id="ctrl-next" aria-label="Next channel"><svg><use href="#i-next"/></svg></button>
+            <div class="volwrap">
+              <button class="cbtn" id="ctrl-mute" aria-label="Mute"><svg id="vol-ico"><use href="#i-vol"/></svg></button>
+              <input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"/>
+            </div>
+            <div class="tdisp" id="tdisp">LIVE</div>
+            <div class="cgap"></div>
+            <div class="popwrap"><button class="cpill" id="speedbtn" aria-label="Playback speed" hidden>1×</button><div class="popmenu" id="speedmenu"></div></div>
+            <div class="popwrap"><button class="cpill" id="qualitybtn" aria-label="Quality" hidden>Auto</button><div class="popmenu" id="qualitymenu"></div></div>
+            <button class="cbtn" id="ctrl-cc" aria-label="Subtitles" aria-pressed="false" hidden><svg><use href="#i-cc"/></svg></button>
+            <button class="cbtn" id="ctrl-pip" aria-label="Picture in picture"><svg><use href="#i-pip"/></svg></button>
+            <button class="cbtn" id="ctrl-shot" aria-label="Screenshot"><svg><use href="#i-camera"/></svg></button>
+            <button class="cbtn" id="ctrl-fs" aria-label="Fullscreen"><svg id="fs-ico"><use href="#i-fs"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ibar">
+        <div class="ib-logo logo-box" id="ib-logo"></div>
+        <div class="ib-text"><div class="ib-name" id="ib-name"></div><div class="ib-grp" id="ib-grp"></div></div>
+        <div class="ib-right">
+          <span class="health-dot" id="health-dot" title="Stream health"></span>
+          <span class="qbadge" id="qbadge">LIVE</span>
+          <button class="iconbtn sm" id="ib-fav" aria-label="Favorite" aria-pressed="false"><svg><use href="#i-star"/></svg></button>
+          <button class="iconbtn sm" id="ib-prev" aria-label="Previous channel"><svg><use href="#i-chev-l"/></svg></button>
+          <button class="iconbtn sm" id="ib-next" aria-label="Next channel"><svg><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/vendor/hls-1.7.4.min.js" defer></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

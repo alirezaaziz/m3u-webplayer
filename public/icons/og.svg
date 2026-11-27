@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c6fff"/>
+      <stop offset="1" stop-color="#ff5f9e"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="15%" cy="20%" r="60%">
+      <stop offset="0" stop-color="#7c6fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7c6fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="90%" cy="90%" r="55%">
+      <stop offset="0" stop-color="#ff5f9e" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff5f9e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#08080f"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <g transform="translate(96 96)">
+    <rect width="104" height="104" rx="26" fill="url(#brand)"/>
+    <path d="M42 30 L42 74 L80 52 Z" fill="#fff"/>
+  </g>
+  <text x="224" y="166" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#ededf7">M3U WebPlayer</text>
+
+  <text x="96" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="-1.5">Your IPTV playlists,</text>
+  <text x="96" y="404" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="url(#brand)" letter-spacing="-1.5">right in the browser.</text>
+
+  <text x="96" y="500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#a3a3c2">M3U · M3U8 · Xtream Codes · HLS · MPEG-TS</text>
+  <text x="96" y="546" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#a3a3c2">Free · Private · No sign-up · Installable</text>
+
+  <!-- mock player -->
+  <g transform="translate(820 230)">
+    <rect width="300" height="200" rx="18" fill="#12121e" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+    <rect x="16" y="16" width="268" height="132" rx="10" fill="#000"/>
+    <circle cx="150" cy="82" r="28" fill="rgba(255,255,255,.14)"/>
+    <path d="M141 68 L141 96 L165 82 Z" fill="#fff"/>
+    <rect x="16" y="166" width="268" height="6" rx="3" fill="rgba(255,255,255,.12)"/>
+    <rect x="16" y="166" width="150" height="6" rx="3" fill="url(#brand)"/>
+  </g>
+</svg>

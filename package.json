@@ -1,0 +1,16 @@
+{
+  "name": "m3u-webplayer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Free, private in-browser player for M3U / M3U8 playlists and Xtream Codes IPTV.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy",
+    "check": "node --check public/app.js && node --check public/sw.js && node --check functions/api/proxy.js && node --check functions/api/config.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}

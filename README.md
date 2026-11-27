@@ -1,182 +1,176 @@
 # M3U WebPlayer
 
-A fully client-side IPTV / M3U playlist player built with vanilla HTML, CSS, and JavaScript. No server required — open it in a browser and start watching.
+**Free, private, in-browser player for M3U / M3U8 playlists and Xtream Codes IPTV.**
+No sign-up, no install, no tracking. Your playlist is read and stored only in your own browser.
 
-![M3U WebPlayer](https://img.shields.io/badge/PWA-ready-7c6fff?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-4ecb71?style=flat-square) ![Zero deps](https://img.shields.io/badge/dependencies-HLS.js_only-00d4aa?style=flat-square)
+![M3U WebPlayer](public/icons/og.png)
+
+> M3U WebPlayer is only a player. It does not host, provide or link to any channels or content.
+> You bring your own playlist and are responsible for having the right to watch it.
 
 ---
 
 ## Features
 
-### Playlist Loading
-- **File upload** — drag & drop or browse for `.m3u` / `.m3u8` files
-- **Remote URL** — paste any public M3U URL; automatic CORS proxy fallback if needed
-- **Xtream Codes** — connect with server, username, and password; optionally include VOD and Series
-- Playlist is cached in localStorage so it survives page reloads
+**Loading playlists**
+- Open a `.m3u` / `.m3u8` file (drag & drop anywhere on the start screen), paste a URL, or sign in with **Xtream Codes** (optionally including movies and series)
+- One-click demo with free public news channels from [iptv-org](https://github.com/iptv-org/iptv)
+- Playlists are saved in IndexedDB, so very large lists (100k+ channels) survive reloads
+- Refresh a remote playlist from Settings without losing your place
 
-### Channel Management
-- **Favorites** — star any channel, filter by favorites, keyboard shortcut `S`
-- **History** — recently watched channels tracked automatically
-- **Hide** — hide channels from the list without deleting them (recoverable from Settings)
-- **Delete** — permanently remove a channel from the current playlist
-- **Drag-to-reorder** — rearrange channels in custom order, saved to cache
-- **Move to Top** — pin any channel to the top of the list via right-click
+**Browsing**
+- Instant search (`/` to focus, `Enter` to play the first result)
+- Group filters built from `group-title` (multi-group `A;B` supported) — chips for a few groups, a dropdown for many
+- Favorites, recently watched, hide channels (with undo), remove channels (with undo)
+- Sort: custom (drag to reorder) · A→Z · Z→A · by group · favorites first
+- List and grid views; progressive rendering keeps huge lists smooth
+- Right-click — or long-press on touch screens — for the channel menu
 
-### Search & Browse
-- Instant full-text search across channel names and groups
-- Category tabs auto-generated from `group-title` M3U metadata
-- **Sort modes**: Custom order · A→Z · Z→A · By Group · Favorites first
-- **List view** and **Grid view** toggle
-- Channel count displayed live
+**Playback**
+- HLS via [hls.js](https://github.com/video-dev/hls.js) with automatic fallback to MPEG-TS / FLV via [mpegts.js](https://github.com/xqq/mpegts.js) (loaded only when needed), then native `<video>`
+- Native HLS on Safari / iOS
+- Quality selector, playback speed (VOD), subtitles / CC, seek bar with buffer and hover preview
+- Picture-in-picture, screenshot, fullscreen (landscape lock on phones)
+- Auto-retry with countdown (skipped for 4xx errors), stream health indicator, optional resolution / bitrate / FPS overlay
+- Lock-screen & media-key controls (Media Session API)
+- Video filters (brightness, contrast, saturation), sleep timer, 6 accent colours
+- Resume last channel on startup (optional)
 
-### Video Player
-- HLS streams via [HLS.js](https://github.com/video-dev/hls.js) with automatic quality detection
-- **Quality selector** — manual ABR level lock (1080p / 720p / Auto…)
-- **Playback speed** — 0.25× to 2× for VOD content
-- **Subtitles / CC** — auto-enabled when available, toggled with `C` or the CC button
-- **Buffered progress bar** — shows buffered range on the seek bar
-- **Seek tooltip** — hover the seek bar to preview time at cursor
-- **Double-click** to toggle fullscreen (desktop)
-- Picture-in-Picture (`ctrl-pip`)
-- Screenshot capture
-- Volume control with keyboard `←` / `→`
+**App**
+- Installable PWA (desktop, Android, iOS) with an offline-capable shell
+- Phone layout: video on top, channel list underneath
+- Keyboard-friendly and screen-reader labelled controls
 
-### Video Filters
-Adjustable per-session in Settings:
-- Brightness (50–150%)
-- Contrast (50–150%)
-- Saturation (0–200%)
-- One-click reset to defaults
-
-### Stream Health Indicator
-A small colour-coded dot in the info bar shows live buffering quality:
-- 🟢 **Good** — < 3% buffering ratio
-- 🟡 **Fair** — 3–10%
-- 🔴 **Poor** — > 10%
-
-### Sharing
-- **Share URL** button (appears when a remote playlist is loaded) copies a deep link containing the playlist URL and currently playing channel
-- Anyone opening the link gets the playlist loaded and the channel auto-played
-
-### Export
-- **Export current view as M3U** — downloads whatever channels are currently visible (respects active category, search, and hidden filter)
-
-### Settings
-- Auto-play on startup
-- Remember volume across sessions
-- Auto-retry broken streams (configurable delay: 5 / 10 / 20 / 30 s)
-- Sleep timer: 15 min · 30 min · 1 h
-- Stream info overlay (resolution, bitrate, FPS)
-- Accent colour picker (6 themes)
-- Hidden channels management — unhide all in one click
-
-### PWA
-- Installable on desktop and mobile (Add to Home Screen)
-- Offline-ready app shell via service worker (streams themselves still require internet)
-- Offline / online toast notifications
-
-### Mobile
-- Drawer sidebar with backdrop, triggered by hamburger button
-- Single-tap channel selection (no 300ms delay)
-- Search opens the sidebar automatically on mobile
-- Portrait-mode controls adapted for narrow screens (PiP and Screenshot hidden, volume uses hardware keys)
-- LIVE badge, prev/next channel buttons in the bottom info bar
-
----
-
-## Keyboard Shortcuts
+### Keyboard shortcuts
 
 | Key | Action |
-|-----|--------|
-| `Space` / `K` | Play / Pause |
-| `M` | Mute / Unmute |
-| `F` | Toggle fullscreen |
-| `S` | Toggle favorite |
-| `C` | Toggle subtitles / CC |
-| `↑` / `↓` | Previous / Next channel |
-| `←` / `→` | Volume down / up |
+|---|---|
+| `Space` / `K` | Play / pause |
+| `↑` / `↓` | Previous / next channel |
+| `←` / `→` | Volume |
 | `J` / `L` | Seek −10 s / +10 s |
-| `Escape` | Close menus |
-| Double-click | Fullscreen (desktop) |
+| `M` | Mute |
+| `F` | Fullscreen (or double-click the video) |
+| `S` | Favorite current channel |
+| `C` | Subtitles |
+| `/` | Search |
+| `Esc` | Close menus / panels |
 
 ---
 
-## Tech Stack
+## Project structure
 
-| Layer | Technology |
-|-------|-----------|
-| Markup | HTML5 |
-| Styles | Vanilla CSS (custom properties, grid, flexbox) |
-| Logic | Vanilla JavaScript (ES2020+, no framework) |
-| HLS playback | [HLS.js](https://github.com/video-dev/hls.js) v1.5.8 via CDN |
-| PWA | Web App Manifest + Service Worker |
-| Storage | `localStorage` (playlist cache, settings, favorites, history) |
+```
+public/                  ← everything that is served (Pages build output)
+  index.html             app shell, landing page, SVG icon sprite
+  style.css
+  app.js                 all app logic (ES module, no build step)
+  sw.js                  service worker
+  manifest.webmanifest
+  _headers               security headers & caching for Cloudflare Pages
+  robots.txt
+  icons/                 favicons, PWA icons, social preview (og.png)
+  vendor/                hls.js 1.7.4, mpegts.js 1.8.2 (self-hosted, pinned)
+functions/
+  api/proxy.js           same-origin proxy (Cloudflare Pages Function)
+  api/config.js          tells the app which server features are enabled
+wrangler.toml            Pages project config
+```
 
-No build step. No Node.js. No bundler. Just files.
+There is no build step: what's in `public/` is what gets deployed.
 
 ---
 
-## Getting Started
+## Deploying to Cloudflare Pages
 
-### Option 1 — Open directly
-Because the app uses `localStorage` and CDN resources, you can open `index.html` directly in Chrome or Edge with no server needed for basic usage. For the CORS proxy fallback and service worker to work, serve it over HTTP(S).
+### Option A — connect the GitHub repo (recommended)
 
-### Option 2 — Local HTTP server
-Any static file server works:
+1. Push this repo to GitHub.
+2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick the repo.
+3. Build settings:
+   - **Framework preset:** None
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `public`
+4. Deploy. Every push to `main` redeploys automatically; pull requests get preview URLs.
+
+The `functions/` folder is detected automatically, and `/api/*` runs as Pages Functions.
+
+### Option B — deploy from your machine
 
 ```bash
-# Python 3
-python -m http.server 8080
-
-# Node (npx)
-npx serve .
-
-# VS Code — Live Server extension
+npm install
+npx wrangler login
+npm run deploy          # = wrangler pages deploy (uses wrangler.toml)
 ```
 
-Then open `http://localhost:8080`.
+### After the first deploy
 
-### Option 3 — Deploy to GitHub Pages / Netlify / Vercel / Cloudflare Pages
-Drop the four files (`index.html`, `style.css`, `app.js`, `sw.js`, `manifest.json`, icons) into the repo root and enable static hosting. No configuration required.
+- If your URL is not `m3u-webplayer.pages.dev` (or you add a custom domain), update the two `og:` URLs at the top of `public/index.html` so link previews show the image. Everything else uses relative URLs.
+- Optional: add a custom domain under **Custom domains**, and turn on **Web Analytics** (privacy-friendly, no cookies, no code changes) under **Metrics**.
 
 ---
 
-## File Structure
+## Why there is a proxy (and its limits)
 
+`pages.dev` is HTTPS-only. Many IPTV and Xtream servers are plain `http://` and/or don't send CORS headers, and browsers block both from an HTTPS page. So:
+
+| What | Behaviour |
+|---|---|
+| **Playlists** (M3U / Xtream `get.php`) | The app first fetches directly; if that's blocked it retries through `/api/proxy` on your own deployment. Only responses that look like M3U are relayed (max 60 MB). Always on. |
+| **HTTPS streams** | Play directly from the stream server — no proxy involved. |
+| **HTTP streams** | Can't play on an HTTPS site. The app explains this and offers **Copy URL** (to open in VLC etc.), unless you enable the stream proxy. |
+
+The proxy only answers same-origin requests from the app, blocks private / loopback addresses, never caches, and never logs URLs (Xtream URLs contain passwords).
+
+### Stream proxy (off by default)
+
+Setting `ALLOW_STREAM_PROXY = "true"` (in `wrangler.toml`, or **Settings → Variables** in the dashboard) makes `/api/proxy` also relay video: HLS manifests are rewritten so that every segment goes through your deployment. With it on, `http://` channels play, and so do streams that fail because of CORS.
+
+Think carefully before enabling it on a public deployment:
+
+- **Quota & cost:** every video segment is a Functions request. A single viewer makes a request every 2–10 seconds, so the free plan (100k requests a day) runs out quickly with several viewers.
+- **Cloudflare's terms:** relaying video through Workers / Pages may conflict with Cloudflare's terms of service. Read them first.
+- **Liability:** your deployment would be relaying whatever content users load. On a public tool, that's your responsibility.
+
+It's a good fit for a **private** deployment (for example, behind Cloudflare Access). For a public tool, keep it off.
+
+---
+
+## Local development
+
+```bash
+npm install
+npm run dev            # wrangler pages dev → http://localhost:8788 (static site + Functions)
+npm run check          # syntax check for all JS files
 ```
-.
-├── index.html        # App shell & all HTML
-├── style.css         # All styles
-├── app.js            # All application logic
-├── sw.js             # Service worker (PWA offline cache)
-├── manifest.json     # PWA manifest
-├── icon.svg          # App icon
-└── icon-maskable.svg # Maskable icon for Android
+
+Any static server works for the UI alone (`npx serve public`), but then `/api/*` doesn't exist and the proxy fallback is unavailable.
+
+To try the stream proxy locally: `npx wrangler pages dev --binding ALLOW_STREAM_PROXY=true`.
+
+### Updating the vendored players
+
+```bash
+npm pack hls.js@<version> mpegts.js@<version>
+# copy dist/hls.min.js, dist/hls.worker.js and dist/mpegts.js into public/vendor/ with the version in the filename,
+# then update the paths in index.html, app.js (HLS_WORKER, MPEGTS_SRC) and sw.js (SHELL), and bump VERSION in app.js + sw.js.
 ```
 
 ---
 
-## Browser Support
+## Browser support
 
-| Browser | Support |
-|---------|---------|
-| Chrome / Edge 90+ | ✅ Full |
-| Firefox 90+ | ✅ Full |
-| Safari 15+ (iOS & macOS) | ✅ Full (native HLS fallback) |
-| Samsung Internet | ✅ Full |
-
-HLS streams use native `<video>` playback on Safari (which supports HLS natively) and HLS.js on all other browsers.
-
----
+Current Chrome, Edge, Firefox, Safari (macOS & iOS 16.4+) and Samsung Internet.
+Stream codecs are up to the browser. HEVC/H.265 and AC-3 audio, which are common in IPTV, don't play everywhere.
 
 ## Privacy
 
-Everything runs in your browser. No data is sent to any server except:
-- The playlist URL you provide (fetched directly or via a public CORS proxy if needed)
-- Stream URLs (connected directly to the stream origin)
-
----
+- Playlists, favorites, history and settings are stored only in your browser (IndexedDB / localStorage). Use **Settings → Forget** to remove the playlist.
+- Streams are fetched by your browser directly from the stream server.
+- A playlist URL is sent to this site's `/api/proxy` only when a direct fetch is blocked. It isn't stored or logged.
+- The **Share** button is hidden for playlist URLs that contain credentials.
+- No analytics, cookies or third-party scripts are included.
 
 ## License
 
-MIT — do whatever you want with it.
+[MIT](LICENSE)
